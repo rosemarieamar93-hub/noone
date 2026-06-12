@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMIT | Human Resources</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <style>
+        :root {
+            --sidebar-width: 280px;
+            --primary-orange: #FF8C32;
+            --bg-cream: #FFF5ED;
+            --text-dark: #2D3436;
+            --text-gray: #A0AEC0;
+        }
+
+        body { 
+            font-family: 'Plus Jakarta Sans', sans-serif; 
+            background-color: var(--bg-cream); 
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        .sidebar {
+            width: var(--sidebar-width);
+            height: calc(100vh - 40px);
+            background: white;
+            position: fixed;
+            left: 20px; top: 20px;
+            border-radius: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+            z-index: 1050;
+            padding: 30px 15px;
+            overflow-y: auto;
+            scrollbar-width: none;
+        }
+
+        .sidebar::-webkit-scrollbar { display: none; }
+
+        .nav-link {
+            color: var(--text-gray);
+            padding: 12px 20px;
+            border-radius: 15px;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            font-weight: 600;
+            transition: 0.3s;
+            text-decoration: none;
+        }
+
+        .nav-link i { width: 25px; font-size: 18px; margin-right: 10px; }
+        .nav-link:hover { color: var(--primary-orange); background: #fffcf9; }
+
+        .nav-link.active {
+            background: var(--primary-orange);
+            color: white !important;
+            box-shadow: 0 10px 20px rgba(255, 140, 50, 0.3);
+        }
+
+        .dept-logo-sm {
+            width: 24px;
+            height: 24px;
+            border-radius: 6px;
+            object-fit: cover;
+        }
+
+
+        .main-wrapper {
+            margin-left: calc(var(--sidebar-width) + 40px);
+            min-height: 100vh;
+            padding: 40px;
+        }
+
+        .emp-card { transition: all 0.3s ease; }
+        .emp-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="sidebar">
+        <div class="sidebar-header flex flex-col items-center text-center px-4">
+            <div class="w-20 h-20 bg-white rounded-[2rem] shadow-xl shadow-orange-100/50 flex items-center justify-center mb-4 p-2 border border-orange-50">
+                <img src="smit.jpg" class="w-full h-full object-contain" alt="SMIT Logo" onerror="this.src='https://ui-avatars.com/api/?name=SMIT&background=FF8C32&color=fff'">
+            </div>
+            <h6 class="text-[11px] font-black text-slate-800 uppercase tracking-tighter leading-tight">Southern Mindanao</h6>
+            <p class="text-[9px] font-bold text-orange-500 uppercase tracking-widest">Institute of Technology</p>
+        </div>  
+        
+        <nav class="nav flex-column mt-4">
+            <a href="dash.html" class="nav-link"><i class="fa-solid fa-house"></i> Dashboard</a>
+            <a href="library.html" class="nav-link"><i class="fa-solid fa-book-open"></i> <span>Library</span></a>
+            <a href="faculty.html" class="nav-link" ><i class="fa-solid fa-chalkboard-teacher"></i> <span>Faculty</span></a>
+            <a href="clinic.html" class="nav-link"><i class="fa-solid fa-house-medical"></i> Clinic</a>
+            <a href="cashier.html" class="nav-link"><i class="fa-solid fa-cash-register"></i> Cashier</a>
+            <a href="registrar.html" class="nav-link"><i class="fa-solid fa-file-signature"></i> Registrar Office</a>
+            <a href="president.html" class="nav-link"><i class="fa-solid fa-building-columns"></i> President's Office</a>
+            <a href="HR.html" class="nav-link active"><i class="fa-solid fa-users-gear"></i> HR</a>
+            <a href="facilities.html" class="nav-link"><i class="fa-solid fa-school"></i> Facilities</a>
+
+            <div class="text-slate-500 text-[10px] uppercase font-bold mt-8 mb-2 ml-2 tracking-widest">Programs & Colleges</div>
+            
+            <a href="#" class="nav-link text-[12px] py-2 hover:translate-x-1 transition-transform">
+                <img src="departmentPicture/it.jpeg" class="dept-logo-sm me-2"> BS in Information Technology
+            </a>
+            <a href="#" class="nav-link text-[12px] py-2 hover:translate-x-1 transition-transform">
+                <img src="departmentPicture/hm.webp" class="dept-logo-sm me-2"> BS in Hospitality Management
+            </a>
+            <a href="#" class="nav-link text-[12px] py-2 hover:translate-x-1 transition-transform">
+                <img src="departmentPicture/midwife.jpeg" class="dept-logo-sm me-2">Bs in Midwifery
+            </a>
+            <a href="#" class="nav-link text-[12px] py-2 hover:translate-x-1 transition-transform">
+                <img src="departmentPicture/crim.jpeg" class="dept-logo-sm me-2">BS in Criminology
+            </a>
+            <a href="#" class="nav-link text-[12px] py-2 hover:translate-x-1 transition-transform">
+                <img src="departmentPicture/educ.jpg" class="dept-logo-sm me-2"> BS in Education
+            </a>
+        </nav>
+    </div>
+
+    <div class="main-wrapper">
+        <header class="flex justify-between items-center mb-12">
+            <div>
+                <div class="flex items-center gap-2 mb-2">
+                    <span class="w-8 h-[2px] bg-indigo-500 rounded-full"></span>
+                    <p class="text-[10px] font-black text-indigo-500 uppercase tracking-[0.4em]">Workforce Management</p>
+                </div>
+                <h2 class="text-5xl font-black text-slate-900 tracking-tighter">HR Directory</h2>
+            </div>
+            <button id="addEmployeeBtn" class="bg-indigo-600 text-white px-8 py-4 rounded-2xl text-xs font-black uppercase tracking-widest shadow-lg shadow-indigo-100 hover:bg-indigo-700 transition-all">
+                + Add Employee
+            </button>
+        </header>
+
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-12">
+            <div class="bg-white p-8 rounded-[2.5rem] border border-slate-100">
+                <p class="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-2">Total Staff</p>
+                <h4 id="totalStaffCount" class="text-3xl font-black text-slate-900">248</h4>
+            </div>
+            <div class="bg-white p-8 rounded-[2.5rem] border border-slate-100">
+                <p class="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-2">On Leave</p>
+                <h4 class="text-3xl font-black text-indigo-600">14</h4>
+            </div>
+            <div class="bg-white p-8 rounded-[2.5rem] border border-slate-100">
+                <p class="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-2">New Hires</p>
+                <h4 id="newHiresCount" class="text-3xl font-black text-emerald-500">06</h4>
+            </div>
+            <div class="bg-white p-8 rounded-[2.5rem] border border-slate-100">
+                <p class="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-2">Payroll Status</p>
+                <span class="px-3 py-1 bg-emerald-100 text-emerald-600 text-[10px] font-black rounded-lg">READY</span>
+            </div>
+        </div>
+
+        <div id="employeeCards" class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            </div>
+    </div>
+
+    <div id="addEmployeeModal" class="fixed inset-0 z-[2000] hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
+        <div class="bg-white w-full max-w-lg rounded-[2.5rem] shadow-2xl p-10 relative">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-2xl font-black text-slate-900 tracking-tight">Add New Employee</h3>
+                <button id="closeModalBtn" class="text-slate-400 hover:text-slate-800 text-xl"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+
+    <script>
+
+        // FIXED: Added openModal function
+        function openModal() {
+            addEmployeeModal.classList.remove('hidden');
+            addEmployeeModal.classList.add('flex');
+        }
+
+        function closeModal() {
+            addEmployeeModal.classList.remove('flex');
+            addEmployeeModal.classList.add('hidden');
+        }
+    </script>
+</body>
+</html> 
